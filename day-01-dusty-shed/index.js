@@ -10,7 +10,8 @@ numbers.forEach((number) => {
 });
 const sortedOccurances = Array.from(occurances.keys()).toSorted((a,b) => occurances.get(b) - occurances.get(a));
 
-const answer = sortedOccurances.slice(0, 3).reduce((prev, curr) => prev * curr, 1);
+const part1Answer = sortedOccurances.slice(0, 3).reduce((prev, curr) => prev * curr, 1);
+console.log(part1Answer);
 
-console.log(answer);
-
+const part2Answer = sortedOccurances.toReversed().slice(0, 3).reduce((prev, curr) => prev * curr, 1);
+console.log(part2Answer);
