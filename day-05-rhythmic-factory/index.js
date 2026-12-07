@@ -54,13 +54,13 @@ console.log(sum);
 let unvisited = [0];
 let visited = new Set();
 
-while (unvisited.size > 0) {
+while (unvisited.length > 0) {
     const current = unvisited.pop();
     visited.add(current);
     functions.forEach(fn => {
         const output = fn(current);
         if (!visited.has(output)) {
-            unvisited.add(output);
+            unvisited.push(output);
         }
     })
 }
