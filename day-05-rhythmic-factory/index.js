@@ -51,11 +51,11 @@ console.log(sum);
 
 // Part 2
 
-let unvisited = new Set([0]);
+let unvisited = [0];
 let visited = new Set();
 
 while (unvisited.size > 0) {
-    const current = unvisited.values().next().value;
+    const current = unvisited.pop();
     visited.add(current);
     functions.forEach(fn => {
         const output = fn(current);
@@ -63,7 +63,6 @@ while (unvisited.size > 0) {
             unvisited.add(output);
         }
     })
-    unvisited.delete(current);
 }
 
 const sumAll = Array.from(visited).reduce((acc, num) => acc + num, 0);
